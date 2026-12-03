@@ -1,3 +1,4 @@
+
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import (
@@ -28,7 +29,9 @@ def validate_past_date(value):
 
 # Modèle utilisateur personnalisé
 class User(AbstractUser):
-    pass
+
+    class Meta(AbstractUser.Meta):
+        verbose_name_plural = "Users"
 
 
 class Doctor(User):
@@ -50,6 +53,10 @@ class Doctor(User):
         blank=True
     )
 
+    class Meta:
+        verbose_name_plural = "Doctors"
+
+
 class Patient(User):
 
     phone = models.CharField(
@@ -67,6 +74,9 @@ class Patient(User):
         validators=[national_id_validator]
     )
 
+    class Meta:
+        verbose_name_plural = "Patients"
+
 
 class Specialty(models.Model):
 
@@ -74,3 +84,6 @@ class Specialty(models.Model):
 
     def __str__(self):
         return self.name
+
+    class Meta:
+        verbose_name_plural = "Specialities"
