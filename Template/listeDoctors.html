@@ -1,0 +1,31 @@
+
+
+<h1>Liste des docteurs</h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Username</th>
+            <th>Numéro de licence</th>
+            <th>Téléphone</th>
+            
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ d.username }}</td>
+            <td>{{ d.licence_number }}</td>
+            <td>{{ d.phone }}</td>
+          
+        </tr>
+        {% empty %}
+        <tr>
+            <td>Aucun docteur trouvé.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
