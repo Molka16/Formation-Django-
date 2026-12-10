@@ -16,24 +16,22 @@ class CustomUserAdmin(BaseUserAdmin):
 
 @admin.register(Patient)
 class PatientAdmin(admin.ModelAdmin):
-
     inlines = [AppointmentInline]
+
+    list_display = (
+        'last_name',
+        'first_name',
+        'national_id',
+        'phone',
+        'birth_date',
+    )
 
     fieldsets = (
         ('Compte', {
-            'fields': (
-                'username',
-                'first_name',
-                'last_name',
-                'email',
-            )
+            'fields': ('username', 'first_name', 'last_name', 'email')
         }),
         ('Patient', {
-            'fields': (
-                'phone',
-                'birth_date',
-                'national_id',
-            )
+            'fields': ('phone', 'birth_date', 'national_id')
         }),
     )
 
@@ -41,26 +39,23 @@ class PatientAdmin(admin.ModelAdmin):
 @admin.register(Doctor)
 class DoctorAdmin(admin.ModelAdmin):
 
+    list_display = (
+        'last_name',
+        'first_name',
+        'license_number',
+        'phone',
+    )
+
     fieldsets = (
         ('Compte', {
-            'fields': (
-                'username',
-                'first_name',
-                'last_name',
-                'email',
-            )
+            'fields': ('username', 'first_name', 'last_name', 'email')
         }),
         ('Médecin', {
-            'fields': (
-                'phone',
-                'license_number',
-                'specialties',
-            )
+            'fields': ('phone', 'license_number', 'specialties')
         }),
     )
 
     ordering = ['license_number']
-
 @admin.register(Specialty)
 class SpecialtyAdmin(admin.ModelAdmin):
     pass
